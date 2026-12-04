@@ -50,7 +50,7 @@ class MainActivity : Activity() {
         root.addView(status)
         root.addView(Button(this).apply {
             text = "Start"
-            setOnClickListener { onStart() }
+            setOnClickListener { onStartClicked() }
         })
         root.addView(Button(this).apply {
             text = "Stop"
@@ -83,7 +83,7 @@ class MainActivity : Activity() {
         status.setTextColor(if (hasModel) Color.rgb(0, 120, 0) else Color.RED)
     }
 
-    private fun onStart() {
+    private fun onStartClicked() {
         if (!Settings.canDrawOverlays(this)) {
             Toast.makeText(this, "Allow \"Display over other apps\", then come back and tap Start.", Toast.LENGTH_LONG).show()
             startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")))
